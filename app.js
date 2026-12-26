@@ -14,8 +14,8 @@
   let audioContext = null;
 
   const presets = [
-    { name: '01', color: '#72e5d3', dark: '#308e8a', glow: 'rgba(80,224,204,.24)', x: .37, phase: 0.16 },
-    { name: '02', color: '#b59bff', dark: '#6f5fbd', glow: 'rgba(168,133,255,.22)', x: .65, phase: 1.0 }
+    { name: '01', color: '#c9956a', dark: '#8a5e43', glow: 'rgba(201,149,106,.24)', x: .37, phase: 0.16 },
+    { name: '02', color: '#c9956a', dark: '#8a5e43', glow: 'rgba(201,149,106,.22)', x: .65, phase: 1.0 }
   ];
 
   function makeBlob(p, i) {
@@ -132,8 +132,8 @@
 
     smoothPath(b, 1);
     const body = ctx.createRadialGradient(b.x - b.rx * .37, b.y - b.ry * .47, 5, b.x + b.rx * .06, b.y + b.ry * .18, b.ry * 1.45);
-    body.addColorStop(0, b.i === 0 ? '#b5fff0' : '#e5d8ff');
-    body.addColorStop(.18, b.color); body.addColorStop(.65, b.i === 0 ? '#48b9b1' : '#8c77d1'); body.addColorStop(1, b.dark);
+    body.addColorStop(0, '#edc7a4');
+    body.addColorStop(.18, b.color); body.addColorStop(.65, '#b47f58'); body.addColorStop(1, b.dark);
     ctx.fillStyle = body; ctx.shadowColor = b.glow; ctx.shadowBlur = 20; ctx.fill(); ctx.shadowBlur = 0;
     ctx.save(); smoothPath(b, 1); ctx.clip();
     // Soft inner depth and a shifting studio reflection.
@@ -148,7 +148,20 @@
     ctx.save(); ctx.globalAlpha = .13; ctx.strokeStyle = '#f2fffc'; ctx.lineWidth = 1;
     smoothPath(b, .74); ctx.stroke(); ctx.restore();
     ctx.restore();
-    smoothPath(b, 1); ctx.strokeStyle = b.i === 0 ? 'rgba(208,255,248,.5)' : 'rgba(237,224,255,.48)'; ctx.lineWidth = 1.25; ctx.stroke();
+    smoothPath(b, 1); ctx.strokeStyle = 'rgba(242,203,168,.58)'; ctx.lineWidth = 1.25; ctx.stroke();
+
+    // Subtle areola and nipple details follow the specimen as it stretches.
+    ctx.save(); smoothPath(b, 1); ctx.clip();
+    const nippleX = b.x + b.rx * .08;
+    const nippleY = b.y - b.ry * .12;
+    ctx.fillStyle = 'rgba(145,94,68,.46)';
+    ctx.beginPath(); ctx.ellipse(nippleX, nippleY, b.rx * .14, b.rx * .12, -.08, 0, TAU); ctx.fill();
+    ctx.fillStyle = '#96694f';
+    ctx.beginPath(); ctx.ellipse(nippleX, nippleY - b.ry * .008, b.rx * .055, b.rx * .048, -.08, 0, TAU); ctx.fill();
+    ctx.fillStyle = 'rgba(74,42,31,.55)';
+    ctx.beginPath(); ctx.arc(nippleX + b.rx * .008, nippleY - b.ry * .01, b.rx * .018, 0, TAU); ctx.fill();
+    ctx.restore();
+
     // Tiny specular glints imply a translucent, polished gel material.
     ctx.fillStyle = 'rgba(255,255,255,.68)'; ctx.beginPath(); ctx.ellipse(b.x - b.rx * .38, b.y - b.ry * .53, 8, 3.2, -.55, 0, TAU); ctx.fill();
     ctx.fillStyle = 'rgba(255,255,255,.38)'; ctx.beginPath(); ctx.ellipse(b.x - b.rx * .49, b.y - b.ry * .43, 2.2, 1.2, -.55, 0, TAU); ctx.fill();
